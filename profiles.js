@@ -22,7 +22,9 @@
     const box = document.getElementById(id);
     box.classList.remove('img-ok');
     box.querySelector('use').setAttribute('href', '#i-' + key);
-    box.querySelector('img').src = 'images/icons/' + (small ? 'small/' : '') + key + '.png';
+    const img = box.querySelector('img');
+    if (key === 'multi') { img.removeAttribute('src'); return; }   // no official icon: the drawn symbol shows
+    img.src = 'images/icons/' + (small ? 'small/' : '') + key + '.png';
   }
 
   function setText(id, text) {

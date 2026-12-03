@@ -19,7 +19,7 @@
     const span = el('span', 'sym');
     const img = el('img', 'sym-img');
     img.alt = '';
-    img.src = 'images/icons/' + key + '.png';
+    if (key !== 'multi') img.src = 'images/icons/' + key + '.png';   // no official multi icon
     img.addEventListener('load', function () { span.classList.add('img-ok'); });
     const svgNS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(svgNS, 'svg');
