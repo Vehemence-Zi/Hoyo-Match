@@ -1404,7 +1404,7 @@ input[aria-invalid="true"] {
   width: min(520px, 100%);
   aspect-ratio: 1;
   margin: 0 auto;
-  container-type: inline-size;
+  overflow: hidden;   /* the rotated slots are squares, so their corners would stick out */
 }
 
 .orbit-glow {
@@ -1433,20 +1433,20 @@ input[aria-invalid="true"] {
   animation-direction: reverse;
 }
 
+/* Each slot covers the whole ring and is rotated to its angle;
+   the face sits at the top edge of the slot, so it lands on the ring */
 .orbit-slot {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
+  inset: 0;
 }
 
 .orbit-slot img {
   position: absolute;
-  left: -38px;
-  top: -38px;
+  top: 2px;
+  left: 50%;
   width: 76px;
   height: 76px;
+  margin-left: -38px;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.55);
   background: #0B0E1C;
@@ -1455,28 +1455,28 @@ input[aria-invalid="true"] {
 }
 
 .orbit-inner .orbit-slot img {
-  left: -32px;
   top: -32px;
   width: 64px;
   height: 64px;
+  margin-left: -32px;
   border-color: rgba(232, 194, 82, 0.7);
   animation-duration: 50s;
   animation-direction: normal;
 }
 
-/* place 8 icons around the outer ring and 4 around the inner ring */
-.outer-1 { transform: rotate(0deg)   translateY(calc(-50cqw + 40px)); }
-.outer-2 { transform: rotate(45deg)  translateY(calc(-50cqw + 40px)); }
-.outer-3 { transform: rotate(90deg)  translateY(calc(-50cqw + 40px)); }
-.outer-4 { transform: rotate(135deg) translateY(calc(-50cqw + 40px)); }
-.outer-5 { transform: rotate(180deg) translateY(calc(-50cqw + 40px)); }
-.outer-6 { transform: rotate(225deg) translateY(calc(-50cqw + 40px)); }
-.outer-7 { transform: rotate(270deg) translateY(calc(-50cqw + 40px)); }
-.outer-8 { transform: rotate(315deg) translateY(calc(-50cqw + 40px)); }
-.inner-1 { transform: rotate(22deg)  translateY(-26cqw); }
-.inner-2 { transform: rotate(112deg) translateY(-26cqw); }
-.inner-3 { transform: rotate(202deg) translateY(-26cqw); }
-.inner-4 { transform: rotate(292deg) translateY(-26cqw); }
+/* place 8 faces around the outer ring and 4 around the inner ring */
+.outer-1 { transform: rotate(0deg); }
+.outer-2 { transform: rotate(45deg); }
+.outer-3 { transform: rotate(90deg); }
+.outer-4 { transform: rotate(135deg); }
+.outer-5 { transform: rotate(180deg); }
+.outer-6 { transform: rotate(225deg); }
+.outer-7 { transform: rotate(270deg); }
+.outer-8 { transform: rotate(315deg); }
+.inner-1 { transform: rotate(22deg); }
+.inner-2 { transform: rotate(112deg); }
+.inner-3 { transform: rotate(202deg); }
+.inner-4 { transform: rotate(292deg); }
 
 /* keep each face upright: undo the slot's own angle */
 .outer-1 img { rotate: 0deg; }    .outer-2 img { rotate: -45deg; }
@@ -1835,16 +1835,15 @@ input[aria-invalid="true"] {
     grid-template-columns: 1fr;
   }
   .orbit-slot img {
-    left: -26px;
-    top: -26px;
     width: 52px;
     height: 52px;
+    margin-left: -26px;
   }
   .orbit-inner .orbit-slot img {
-    left: -22px;
     top: -22px;
     width: 44px;
     height: 44px;
+    margin-left: -22px;
   }
 }
 
