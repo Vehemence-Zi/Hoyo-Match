@@ -35,6 +35,7 @@ body.theme-starrail::before {
 .path-abundance    { --accent: #38EF7D; --accent-soft: rgba(56, 239, 125, 0.14); }
 .path-remembrance  { --accent: #A8D8FF; --accent-soft: rgba(168, 216, 255, 0.15); }
 .path-elation      { --accent: #FF6FCF; --accent-soft: rgba(255, 111, 207, 0.15); }
+.path-multi        { --accent: #9FB7FF; --accent-soft: rgba(159, 183, 255, 0.15); }
 
 /* Combat type icon colors on character cards */
 .type-physical .icon  { color: #D6D6D6; }

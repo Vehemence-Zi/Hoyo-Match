@@ -37,10 +37,10 @@
   </svg>
 
   <header>
-    <div class="brand-wrapper">
-      <div class="brand-badge">HUD v1.0</div>
-      <div class="brand-title">Hoyo<span>Match</span></div>
-    </div>
+    <a class="brand-wrapper" href="index.html" aria-label="HoyoMatch home">
+      <span class="brand-badge">v1.0</span>
+      <span class="brand-title">Hoyo<span>Match</span></span>
+    </a>
 
     <nav aria-label="Primary navigation">
       <ul class="nav-menu">
@@ -80,25 +80,19 @@
             </span>
           </a>
         </li>
-        <li class="nav-item nav-more">
-          <details>
-            <summary>
-              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="nav-label">
-                <span class="nav-tag">Nav 05</span>
-                <span class="nav-name">More</span>
-              </span>
-            </summary>
-            <ul class="nav-dropdown">
+      </ul>
+      <details class="nav-more">
+        <summary aria-label="More pages">
+          <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <ul class="nav-dropdown">
             <li><a href="archetypes.html">Archetypes</a></li>
             <li><a href="compare.html">Compare</a></li>
             <li><a href="team.html">Team Builder</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
-            </ul>
-          </details>
-        </li>
-      </ul>
+            <li><a href="comments.html">Community Comments</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
@@ -203,7 +197,7 @@
         <li><a class="explore-tile path-elation" href="archetypes.html"><span class="explore-sym"><span class="sym" data-sym="elation"><img class="sym-img" src="images/icons/elation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-elation"/></svg></span></span><strong>The 16 Archetypes</strong><span>Every result explained</span></a></li>
         <li><a class="explore-tile elem-hydro" href="compare.html"><span class="explore-sym"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span></span><strong>Paths vs Elements</strong><span>How the two worlds line up</span></a></li>
         <li><a class="explore-tile path-harmony" href="team.html"><span class="explore-sym"><span class="sym" data-sym="harmony"><img class="sym-img" src="images/icons/harmony.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-harmony"/></svg></span></span><strong>Team Builder</strong><span>Mix characters from both games</span></a></li>
-        <li><a class="explore-tile elem-anemo" href="feedback.html"><span class="explore-sym"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span></span><strong>Terminal Log</strong><span>Leave a comment for everyone</span></a></li>
+        <li><a class="explore-tile elem-anemo" href="comments.html"><span class="explore-sym"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span></span><strong>Community Comments</strong><span>See what others got and share yours</span></a></li>
       </ul>
     </section>
 
@@ -220,7 +214,7 @@
         <li><a href="compare.html">Compare</a></li>
         <li><a href="team.html">Team Builder</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="feedback.html">Terminal Log</a></li>
+        <li><a href="comments.html">Community Comments</a></li>
       </ul>
     </nav>
     <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>

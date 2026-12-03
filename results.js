@@ -87,13 +87,13 @@
     // Rank every character in your group by how close their personality is to yours
     const all = window.HOYO_CHARACTERS[game] || {};
     const ranked = Object.keys(all)
-      .filter(function (id) { return all[id].group === group.accent; })
+      .filter(function (id) { return (all[id].matchGroup || all[id].group) === group.accent; })
       .map(function (id) { return { id: id, c: all[id], sim: cosine(axes, all[id].axes) }; })
       .sort(function (a, b) { return b.sim - a.sim || b.c.rarity - a.c.rarity; });
 
     // Closest character from any group in this game (a fun "wildcard")
     const wildcard = Object.keys(all)
-      .filter(function (id) { return all[id].group !== group.accent; })
+      .filter(function (id) { return (all[id].matchGroup || all[id].group) !== group.accent; })
       .map(function (id) { return { id: id, c: all[id], sim: cosine(axes, all[id].axes) }; })
       .sort(function (a, b) { return b.sim - a.sim; })[0];
 

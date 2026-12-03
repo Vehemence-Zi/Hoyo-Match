@@ -1262,18 +1262,24 @@ button.btn-tactical {
 }
 
 /* =========================================
-   "MORE" DROPDOWN IN THE MAIN NAV (all pages)
+   "MORE" MENU: its own icon button beside the nav tiles
    Uses <details>/<summary>, so it opens without JavaScript.
    ========================================= */
+header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
 .nav-more {
   position: relative;
 }
 
 .nav-more summary {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 0.5rem 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-hud);
   color: var(--text-primary);
@@ -1289,7 +1295,7 @@ button.btn-tactical {
 
 .nav-more summary:hover,
 .nav-more summary.active,
-.nav-more details[open] summary {
+.nav-more[open] summary {
   border-color: var(--hsr-color);
   background: rgba(0, 229, 255, 0.08);
 }
@@ -1302,18 +1308,20 @@ button.btn-tactical {
 .nav-more-icon {
   display: grid;
   gap: 5px;
-  width: 32px;
-  height: 32px;
-  place-content: center;
-  border: 1px solid var(--border-hud);
 }
 
 .nav-more-icon span {
   display: block;
-  width: 18px;
+  width: 22px;
   height: 2px;
   background: var(--text-primary);
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
+
+/* the three lines turn into an X while the menu is open */
+.nav-more[open] .nav-more-icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-more[open] .nav-more-icon span:nth-child(2) { opacity: 0; }
+.nav-more[open] .nav-more-icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 .nav-dropdown {
   position: absolute;
@@ -1336,11 +1344,6 @@ button.btn-tactical {
   font-size: 0.9rem;
   font-weight: 600;
   border-left: 2px solid transparent;
-  clip-path: none;
-  background: none;
-  border-top: none;
-  border-right: none;
-  border-bottom: none;
 }
 
 .nav-dropdown a:hover,
@@ -1352,6 +1355,17 @@ button.btn-tactical {
 .nav-dropdown a.active {
   color: var(--hsr-color);
   border-left-color: var(--hsr-color);
+}
+
+/* The HoyoMatch logo is a link back to the home page */
+a.brand-wrapper {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.brand-wrapper:hover .brand-title,
+a.brand-wrapper:focus-visible .brand-title {
+  text-shadow: 0 0 18px rgba(0, 229, 255, 0.6);
 }
 
 /* =========================================
@@ -1453,4 +1467,147 @@ button.btn-tactical {
   border: none;
   font-family: inherit;
   cursor: pointer;
+}
+
+/* =========================================
+   OUTLINES ON CUT CORNERS (tester feedback)
+   clip-path cuts the border off at the angled corners, so a thin
+   diagonal line is drawn on top of each cut to finish the outline.
+   --cut  = size of the corner cut      --edge = outline colour
+   --tl / --br = 1 to draw that corner, 0 to skip it
+   ========================================= */
+.nav-item a,
+.nav-more summary,
+.theme-starrail .hero-stats li,
+.theme-starrail .overview-card,
+.theme-starrail .char-card,
+.theme-starrail .btn-dossier,
+.theme-starrail .link-roster,
+.theme-starrail .cp-box,
+.picker-starrail,
+.theme-starrail .quiz-q,
+.theme-starrail .quiz-option,
+.result-section.theme-starrail,
+.pair-side.theme-starrail,
+.theme-starrail .arch-card,
+.world-starrail,
+.spot-card.theme-starrail {
+  position: relative;
+}
+
+.nav-item a::after,
+.nav-more summary::after,
+.theme-starrail .hero-stats li::after,
+.theme-starrail .overview-card::after,
+.theme-starrail .char-card::after,
+.theme-starrail .btn-dossier::after,
+.theme-starrail .link-roster::after,
+.theme-starrail .cp-box::after,
+.picker-starrail::after,
+.theme-starrail .quiz-q::after,
+.theme-starrail .quiz-option::after,
+.result-section.theme-starrail::after,
+.pair-side.theme-starrail::after,
+.theme-starrail .arch-card::after,
+.world-starrail::after,
+.spot-card.theme-starrail::after {
+  --d: calc(var(--cut, 10px) * 0.7071);
+  content: "";
+  position: absolute;
+  top: calc(-1 * var(--bt, 1px));
+  left: calc(-1 * var(--bl, 1px));
+  right: -1px;
+  bottom: -1px;
+  pointer-events: none;
+  z-index: 2;
+  background:
+    linear-gradient(135deg, transparent calc(var(--d) - 1px), var(--edge-tl, var(--edge, rgba(255, 255, 255, 0.2))) calc(var(--d) - 1px), var(--edge-tl, var(--edge, rgba(255, 255, 255, 0.2))) calc(var(--d) + 0.6px), transparent calc(var(--d) + 0.6px))
+      left top / calc((var(--cut, 10px) + 2px) * var(--tl, 1)) calc((var(--cut, 10px) + 2px) * var(--tl, 1)) no-repeat,
+    linear-gradient(315deg, transparent calc(var(--d) - 1px), var(--edge, rgba(255, 255, 255, 0.2)) calc(var(--d) - 1px), var(--edge, rgba(255, 255, 255, 0.2)) calc(var(--d) + 0.6px), transparent calc(var(--d) + 0.6px))
+      right bottom / calc((var(--cut, 10px) + 2px) * var(--br, 1)) calc((var(--cut, 10px) + 2px) * var(--br, 1)) no-repeat;
+}
+
+/* corner sizes and colours for each container */
+.nav-item a, .nav-more summary { --cut: 10px; --edge: var(--border-hud); }
+.nav-item a:hover, .nav-item a.active, .nav-more summary:hover,
+.nav-more[open] summary { --edge: var(--hsr-color); }
+.theme-starrail .hero-stats li { --cut: 8px; --edge: rgba(0, 229, 255, 0.22); }
+.theme-starrail .overview-card { --cut: 14px; --bl: 5px; --edge: rgba(0, 229, 255, 0.14); --edge-tl: var(--accent); }
+.theme-starrail .overview-card:hover { --edge: var(--accent); }
+.theme-starrail .char-card { --cut: 8px; --edge: var(--border-hud); }
+.theme-starrail .char-card:hover, .theme-starrail .char-card:focus-visible { --edge: var(--accent); }
+.theme-starrail .btn-dossier, .theme-starrail .link-roster { --cut: 7px; --edge: var(--accent); }
+.theme-starrail .cp-box { --cut: 18px; --bt: 4px; --edge: rgba(0, 229, 255, 0.3); --edge-tl: var(--accent); }
+.picker-starrail { --cut: 18px; --edge: var(--border-hud); }
+.picker-starrail:hover, .picker-starrail:focus-visible { --edge: var(--hsr-color); }
+.theme-starrail .quiz-q { --cut: 22px; --edge: var(--border-hud); }
+.theme-starrail .quiz-option { --cut: 10px; --edge: var(--border-hud); }
+.theme-starrail .quiz-option:hover,
+.theme-starrail .quiz-option:has(input:checked) { --edge: var(--quiz-accent, var(--hsr-color)); }
+.result-section.theme-starrail { --cut: 26px; --edge: var(--border-hud); }
+.pair-side.theme-starrail { --cut: 14px; --edge: var(--accent); }
+.theme-starrail .arch-card { --cut: 18px; --tl: 0; --bt: 3px; --edge: var(--border-hud); }
+.world-starrail { --cut: 24px; --edge: var(--border-hud); }
+.world-starrail:hover { --edge: var(--hsr-color); }
+.spot-card.theme-starrail { --cut: 18px; --tl: 0; --bt: 3px; --edge: var(--border-hud); }
+
+/* The Path entry pop-up scrolls, so its corner lines are part of its background instead */
+.theme-starrail .dossier-box {
+  --d: 10.6px;
+  background:
+    linear-gradient(135deg, transparent calc(var(--d) - 1px), var(--accent) calc(var(--d) - 1px), var(--accent) calc(var(--d) + 0.6px), transparent calc(var(--d) + 0.6px)) left top / 17px 17px no-repeat border-box,
+    linear-gradient(315deg, transparent calc(var(--d) - 1px), rgba(0, 229, 255, 0.3) calc(var(--d) - 1px), rgba(0, 229, 255, 0.3) calc(var(--d) + 0.6px), transparent calc(var(--d) + 0.6px)) right bottom / 17px 17px no-repeat border-box,
+    #0B1020;
+}
+
+
+/* =========================================
+   PROFILE POP-UP FIXES (tester feedback)
+   ========================================= */
+/* hide the previous character's picture until the new one has loaded */
+.cp-portrait.is-loading img {
+  opacity: 0;
+}
+
+/* story-Path notes for characters like Sparkle and Pearl */
+.cp-lorenote {
+  margin: 0.25rem 0 1rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #E3E9F2;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+/* themed, thin scrollbars instead of the default grey ones */
+.cp-text,
+.dossier-box,
+.arch-dialog-box,
+.team-pool,
+.nav-dropdown {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent, #00E5FF) rgba(255, 255, 255, 0.04);
+}
+
+.cp-text::-webkit-scrollbar,
+.dossier-box::-webkit-scrollbar,
+.arch-dialog-box::-webkit-scrollbar,
+.team-pool::-webkit-scrollbar {
+  width: 8px;
+}
+
+.cp-text::-webkit-scrollbar-track,
+.dossier-box::-webkit-scrollbar-track,
+.arch-dialog-box::-webkit-scrollbar-track,
+.team-pool::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cp-text::-webkit-scrollbar-thumb,
+.dossier-box::-webkit-scrollbar-thumb,
+.arch-dialog-box::-webkit-scrollbar-thumb,
+.team-pool::-webkit-scrollbar-thumb {
+  background: var(--accent, #00E5FF);
+  border-radius: 4px;
 }

@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="theme-genshin.css">
   <link rel="stylesheet" href="pages.css">
 </head>
-<body class="page-feedback">
+<body class="page-comments">
 
   <!-- Original Path / Element symbols, reused with <use href="#i-name"> -->
   <svg class="icon-sprite" aria-hidden="true" focusable="false">
@@ -34,10 +34,10 @@
   </svg>
 
   <header>
-    <div class="brand-wrapper">
-      <div class="brand-badge">HUD v1.0</div>
-      <div class="brand-title">Hoyo<span>Match</span></div>
-    </div>
+    <a class="brand-wrapper" href="index.html" aria-label="HoyoMatch home">
+      <span class="brand-badge">v1.0</span>
+      <span class="brand-title">Hoyo<span>Match</span></span>
+    </a>
 
     <nav aria-label="Primary navigation">
       <ul class="nav-menu">
@@ -77,32 +77,26 @@
             </span>
           </a>
         </li>
-        <li class="nav-item nav-more">
-          <details>
-            <summary class="active">
-              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="nav-label">
-                <span class="nav-tag">Nav 05</span>
-                <span class="nav-name">More</span>
-              </span>
-            </summary>
-            <ul class="nav-dropdown">
+      </ul>
+      <details class="nav-more">
+        <summary class="active" aria-label="More pages">
+          <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <ul class="nav-dropdown">
             <li><a href="archetypes.html">Archetypes</a></li>
             <li><a href="compare.html">Compare</a></li>
             <li><a href="team.html">Team Builder</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="feedback.html" class="active" aria-current="page">Terminal Log (Comments)</a></li>
-            </ul>
-          </details>
-        </li>
-      </ul>
+            <li><a href="comments.html" class="active" aria-current="page">Community Comments</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
   <main class="main-viewport">
 
     <section class="page-hero" aria-labelledby="page-title">
-      <span class="page-tagline">Terminal Log</span>
+      <span class="page-tagline">Community</span>
       <h1 class="page-title" id="page-title">Community Comments</h1>
       <p class="page-desc">Did the quiz get you right? Found a character who feels off, or have an idea for the site? Leave a comment below. Everyone can read them, and they help decide what gets changed next.</p>
     </section>
@@ -142,7 +136,7 @@
         <li><a href="compare.html">Compare</a></li>
         <li><a href="team.html">Team Builder</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="feedback.html">Terminal Log</a></li>
+        <li><a href="comments.html">Community Comments</a></li>
       </ul>
     </nav>
     <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>

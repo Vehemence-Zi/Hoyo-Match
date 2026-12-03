@@ -37,10 +37,10 @@
   </svg>
 
   <header>
-    <div class="brand-wrapper">
-      <div class="brand-badge">HUD v1.0</div>
-      <div class="brand-title">Hoyo<span>Match</span></div>
-    </div>
+    <a class="brand-wrapper" href="index.html" aria-label="HoyoMatch home">
+      <span class="brand-badge">v1.0</span>
+      <span class="brand-title">Hoyo<span>Match</span></span>
+    </a>
 
     <nav aria-label="Primary navigation">
       <ul class="nav-menu">
@@ -80,25 +80,19 @@
             </span>
           </a>
         </li>
-        <li class="nav-item nav-more">
-          <details>
-            <summary class="active">
-              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="nav-label">
-                <span class="nav-tag">Nav 05</span>
-                <span class="nav-name">More</span>
-              </span>
-            </summary>
-            <ul class="nav-dropdown">
+      </ul>
+      <details class="nav-more">
+        <summary class="active" aria-label="More pages">
+          <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <ul class="nav-dropdown">
             <li><a href="archetypes.html" class="active" aria-current="page">Archetypes</a></li>
             <li><a href="compare.html">Compare</a></li>
             <li><a href="team.html">Team Builder</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
-            </ul>
-          </details>
-        </li>
-      </ul>
+            <li><a href="comments.html">Community Comments</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
@@ -107,164 +101,137 @@
     <section class="page-hero" aria-labelledby="page-title">
       <span class="page-tagline">Results Gallery</span>
       <h1 class="page-title" id="page-title">The 16 Archetypes</h1>
-      <p class="page-desc">Every result the quiz can give you, nine Paths and seven Elements, with what each one says about the person who gets it.</p>
+      <p class="page-desc">Every result the quiz can give you, nine Paths and seven Elements, with the Aeon or Archon who embodies each one. Click a card for the full profile.</p>
     </section>
 
     <section class="theme-starrail arch-section" aria-labelledby="arch-hsr">
       <h2 class="section-headline" id="arch-hsr">Honkai: Star Rail Paths</h2>
       <ul class="arch-grid">
         <li>
-          <article class="arch-card path-destruction" id="arch-destruction">
-            <div class="arch-head">
+          <button class="arch-card path-destruction" type="button" data-arch="destruction" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="destruction"><img class="sym-img" src="images/icons/destruction.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-destruction"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Destruction</p>
-                <h3>The Unbreakable</h3>
-              </div>
-            </div>
-            <p>You meet hard times head-on and get stronger every time life knocks you down. You&#x27;d rather fight and fail than never try.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Resilient under pressure</li><li>Fearless when it counts</li><li>Inspires others to keep going</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Can burn yourself out</li><li>Sometimes forgets to ask for help</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=blade">Blade</a>, <a href="starrail.html#char=firefly">Firefly</a>, <a href="starrail.html#char=phainon">Phainon</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Destruction</span>
+                <span class="arch-title">The Unbreakable</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Nanook</span>
+            <span class="arch-desc">You meet hard times head-on and get stronger every time life knocks you down. You&#x27;d rather fight and fail than never try.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-hunt" id="arch-hunt">
-            <div class="arch-head">
+          <button class="arch-card path-hunt" type="button" data-arch="hunt" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="hunt"><img class="sym-img" src="images/icons/hunt.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hunt"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Hunt</p>
-                <h3>The Focused</h3>
-              </div>
-            </div>
-            <p>Once you set a goal, nothing distracts you. You&#x27;re fast, precise and happiest when you&#x27;re closing in on what you want.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Laser focus</li><li>Quick decisions</li><li>Finishes what you start</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Can tune people out</li><li>Impatient with slow progress</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=seele">Seele</a>, <a href="starrail.html#char=feixiao">Feixiao</a>, <a href="starrail.html#char=dr-ratio">Dr. Ratio</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Hunt</span>
+                <span class="arch-title">The Focused</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Lan</span>
+            <span class="arch-desc">Once you set a goal, nothing distracts you. You&#x27;re fast, precise and happiest when you&#x27;re closing in on what you want.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-erudition" id="arch-erudition">
-            <div class="arch-head">
+          <button class="arch-card path-erudition" type="button" data-arch="erudition" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="erudition"><img class="sym-img" src="images/icons/erudition.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-erudition"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Erudition</p>
-                <h3>The Thinker</h3>
-              </div>
-            </div>
-            <p>You see the world as a puzzle worth solving. You love learning, spotting patterns and finding the answer nobody else could.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Big-picture thinking</li><li>Loves to learn</li><li>Calm, logical problem-solving</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Overthinks simple things</li><li>Can seem distant when focused</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=jing-yuan">Jing Yuan</a>, <a href="starrail.html#char=the-herta">The Herta</a>, <a href="starrail.html#char=anaxa">Anaxa</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Erudition</span>
+                <span class="arch-title">The Thinker</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Nous</span>
+            <span class="arch-desc">You see the world as a puzzle worth solving. You love learning, spotting patterns and finding the answer nobody else could.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-harmony" id="arch-harmony">
-            <div class="arch-head">
+          <button class="arch-card path-harmony" type="button" data-arch="harmony" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="harmony"><img class="sym-img" src="images/icons/harmony.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-harmony"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Harmony</p>
-                <h3>The Connector</h3>
-              </div>
-            </div>
-            <p>You make any group better. You notice what people need, bring them together and celebrate their wins like your own.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Natural team player</li><li>Lifts everyone&#x27;s mood</li><li>Great at reading a room</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Puts others first too often</li><li>Hates conflict</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=robin">Robin</a>, <a href="starrail.html#char=ruan-mei">Ruan Mei</a>, <a href="starrail.html#char=sunday">Sunday</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Harmony</span>
+                <span class="arch-title">The Connector</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Xipe</span>
+            <span class="arch-desc">You make any group better. You notice what people need, bring them together and celebrate their wins like your own.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-nihility" id="arch-nihility">
-            <div class="arch-head">
+          <button class="arch-card path-nihility" type="button" data-arch="nihility" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="nihility"><img class="sym-img" src="images/icons/nihility.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-nihility"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Nihility</p>
-                <h3>The Observer</h3>
-              </div>
-            </div>
-            <p>You&#x27;re patient, quiet and more perceptive than people realize. You win by waiting for the right moment.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Patient and strategic</li><li>Sees through people</li><li>Calm in chaos</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Can come across as cold</li><li>Keeps feelings locked away</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=acheron">Acheron</a>, <a href="starrail.html#char=kafka">Kafka</a>, <a href="starrail.html#char=silver-wolf">Silver Wolf</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Nihility</span>
+                <span class="arch-title">The Observer</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> IX</span>
+            <span class="arch-desc">You&#x27;re patient, quiet and more perceptive than people realize. You win by waiting for the right moment.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-preservation" id="arch-preservation">
-            <div class="arch-head">
+          <button class="arch-card path-preservation" type="button" data-arch="preservation" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="preservation"><img class="sym-img" src="images/icons/preservation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-preservation"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Preservation</p>
-                <h3>The Guardian</h3>
-              </div>
-            </div>
-            <p>You protect the people you love, no matter the cost. Reliable and steady, you&#x27;re the wall everyone hides behind.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Dependable and loyal</li><li>Stays calm in emergencies</li><li>Keeps every promise</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Takes on too much</li><li>Struggles to let others protect you</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=aventurine">Aventurine</a>, <a href="starrail.html#char=fu-xuan">Fu Xuan</a>, <a href="starrail.html#char=gepard">Gepard</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Preservation</span>
+                <span class="arch-title">The Guardian</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Qlipoth</span>
+            <span class="arch-desc">You protect the people you love, no matter the cost. Reliable and steady, you&#x27;re the wall everyone hides behind.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-abundance" id="arch-abundance">
-            <div class="arch-head">
+          <button class="arch-card path-abundance" type="button" data-arch="abundance" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="abundance"><img class="sym-img" src="images/icons/abundance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-abundance"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Abundance</p>
-                <h3>The Healer</h3>
-              </div>
-            </div>
-            <p>You care deeply and can&#x27;t stand to see anyone hurting. People feel safe around you, and you always know what to say.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Kind and empathetic</li><li>Brings comfort</li><li>Patient listener</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Neglects your own needs</li><li>Takes others&#x27; pain personally</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=huohuo">Huohuo</a>, <a href="starrail.html#char=luocha">Luocha</a>, <a href="starrail.html#char=lingsha">Lingsha</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Abundance</span>
+                <span class="arch-title">The Healer</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Yaoshi</span>
+            <span class="arch-desc">You care deeply and can&#x27;t stand to see anyone hurting. People feel safe around you, and you always know what to say.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-remembrance" id="arch-remembrance">
-            <div class="arch-head">
+          <button class="arch-card path-remembrance" type="button" data-arch="remembrance" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="remembrance"><img class="sym-img" src="images/icons/remembrance.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-remembrance"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Remembrance</p>
-                <h3>The Keeper</h3>
-              </div>
-            </div>
-            <p>You treasure moments, memories and the people in them. Sentimental and loyal, you make sure nothing important is forgotten.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Deeply loyal</li><li>Thoughtful and sentimental</li><li>Values every friendship</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Can dwell on the past</li><li>Holds onto things too long</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=aglaea">Aglaea</a>, <a href="starrail.html#char=castorice">Castorice</a>, <a href="starrail.html#char=hyacine">Hyacine</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Remembrance</span>
+                <span class="arch-title">The Keeper</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Fuli</span>
+            <span class="arch-desc">You treasure moments, memories and the people in them. Sentimental and loyal, you make sure nothing important is forgotten.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card path-elation" id="arch-elation">
-            <div class="arch-head">
+          <button class="arch-card path-elation" type="button" data-arch="elation" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="elation"><img class="sym-img" src="images/icons/elation.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-elation"/></svg></span></span>
-              <div>
-                <p class="arch-group">The Elation</p>
-                <h3>The Wildcard</h3>
-              </div>
-            </div>
-            <p>Life&#x27;s a show and you&#x27;re the main act. You&#x27;re playful, unpredictable and can make anyone laugh, even in the worst moment.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Fun and creative</li><li>Thinks on your feet</li><li>Makes hard times lighter</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Struggles to take things seriously</li><li>Gets bored easily</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="starrail.html#char=sparxie">Sparxie</a>, <a href="starrail.html#char=yao-guang">Yao Guang</a>, <a href="starrail.html#char=silver-wolf-lv-999">Silver Wolf Lv.999</a></p>
-          </article>
+              <span>
+                <span class="arch-group">The Elation</span>
+                <span class="arch-title">The Wildcard</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Aeon</span> Aha</span>
+            <span class="arch-desc">Life&#x27;s a show and you&#x27;re the main act. You&#x27;re playful, unpredictable and can make anyone laugh, even in the worst moment.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
       </ul>
     </section>
@@ -273,126 +240,702 @@
       <h2 class="section-headline" id="arch-gi">Genshin Impact Elements</h2>
       <ul class="arch-grid">
         <li>
-          <article class="arch-card elem-pyro" id="arch-pyro">
-            <div class="arch-head">
+          <button class="arch-card elem-pyro" type="button" data-arch="pyro" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span></span>
-              <div>
-                <p class="arch-group">Pyro</p>
-                <h3>The Flame</h3>
-              </div>
-            </div>
-            <p>You&#x27;re passionate, brave and driven by what you love. When you care about something, you go all in.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Courageous</li><li>Passionate</li><li>Never gives up on a dream</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Quick temper</li><li>Can rush in without a plan</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="genshin.html#char=hu-tao">Hu Tao</a>, <a href="genshin.html#char=arlecchino">Arlecchino</a>, <a href="genshin.html#char=bennett">Bennett</a></p>
-          </article>
+              <span>
+                <span class="arch-group">Pyro</span>
+                <span class="arch-title">The Flame</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Archon</span> Mavuika (Haborym)</span>
+            <span class="arch-desc">You&#x27;re passionate, brave and driven by what you love. When you care about something, you go all in.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card elem-hydro" id="arch-hydro">
-            <div class="arch-head">
+          <button class="arch-card elem-hydro" type="button" data-arch="hydro" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span></span>
-              <div>
-                <p class="arch-group">Hydro</p>
-                <h3>The Tide</h3>
-              </div>
-            </div>
-            <p>You&#x27;re adaptable, empathetic and deeply in tune with others&#x27; feelings. Like water, you find a way through anything.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Empathetic</li><li>Adaptable</li><li>Fair-minded</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Absorbs others&#x27; moods</li><li>Can be indecisive</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="genshin.html#char=neuvillette">Neuvillette</a>, <a href="genshin.html#char=yelan">Yelan</a>, <a href="genshin.html#char=sangonomiya-kokomi">Sangonomiya Kokomi</a></p>
-          </article>
+              <span>
+                <span class="arch-group">Hydro</span>
+                <span class="arch-title">The Tide</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Archon</span> Furina / Focalors (Focalors)</span>
+            <span class="arch-desc">You&#x27;re adaptable, empathetic and deeply in tune with others&#x27; feelings. Like water, you find a way through anything.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card elem-anemo" id="arch-anemo">
-            <div class="arch-head">
+          <button class="arch-card elem-anemo" type="button" data-arch="anemo" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span></span>
-              <div>
-                <p class="arch-group">Anemo</p>
-                <h3>The Wind</h3>
-              </div>
-            </div>
-            <p>You&#x27;re a free spirit who hates being boxed in. You go where life takes you and bring a breath of fresh air to everyone you meet.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Free-spirited</li><li>Easygoing</li><li>Open to new ideas</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Avoids commitment</li><li>Can drift away from plans</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="genshin.html#char=kaedehara-kazuha">Kaedehara Kazuha</a>, <a href="genshin.html#char=xiao">Xiao</a>, <a href="genshin.html#char=varka">Varka</a></p>
-          </article>
+              <span>
+                <span class="arch-group">Anemo</span>
+                <span class="arch-title">The Wind</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Archon</span> Venti (Barbatos)</span>
+            <span class="arch-desc">You&#x27;re a free spirit who hates being boxed in. You go where life takes you and bring a breath of fresh air to everyone you meet.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card elem-electro" id="arch-electro">
-            <div class="arch-head">
+          <button class="arch-card elem-electro" type="button" data-arch="electro" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span></span>
-              <div>
-                <p class="arch-group">Electro</p>
-                <h3>The Spark</h3>
-              </div>
-            </div>
-            <p>You&#x27;re fast, focused and determined to leave a mark. You chase your goals with intensity and don&#x27;t settle for less.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Decisive</li><li>Driven</li><li>Sharp-minded</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Impatient</li><li>Can be too intense</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="genshin.html#char=yae-miko">Yae Miko</a>, <a href="genshin.html#char=clorinde">Clorinde</a>, <a href="genshin.html#char=keqing">Keqing</a></p>
-          </article>
+              <span>
+                <span class="arch-group">Electro</span>
+                <span class="arch-title">The Spark</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Archon</span> Raiden Shogun (Beelzebul)</span>
+            <span class="arch-desc">You&#x27;re fast, focused and determined to leave a mark. You chase your goals with intensity and don&#x27;t settle for less.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card elem-dendro" id="arch-dendro">
-            <div class="arch-head">
+          <button class="arch-card elem-dendro" type="button" data-arch="dendro" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span></span>
-              <div>
-                <p class="arch-group">Dendro</p>
-                <h3>The Sage</h3>
-              </div>
-            </div>
-            <p>You&#x27;re curious, thoughtful and always learning. You grow slowly but deeply, and people come to you for wisdom.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Wise</li><li>Curious</li><li>Patient</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Overthinks</li><li>Can be hard to rush</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="genshin.html#char=alhaitham">Alhaitham</a>, <a href="genshin.html#char=tighnari">Tighnari</a>, <a href="genshin.html#char=kinich">Kinich</a></p>
-          </article>
+              <span>
+                <span class="arch-group">Dendro</span>
+                <span class="arch-title">The Sage</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Archon</span> Nahida (Buer)</span>
+            <span class="arch-desc">You&#x27;re curious, thoughtful and always learning. You grow slowly but deeply, and people come to you for wisdom.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card elem-cryo" id="arch-cryo">
-            <div class="arch-head">
+          <button class="arch-card elem-cryo" type="button" data-arch="cryo" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span></span>
-              <div>
-                <p class="arch-group">Cryo</p>
-                <h3>The Frost</h3>
-              </div>
-            </div>
-            <p>You look calm and composed on the outside, but you feel things deeply. You carry your burdens quietly and love fiercely.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Composed</li><li>Loyal</li><li>Strong under pressure</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Hides emotions</li><li>Keeps people at a distance</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="genshin.html#char=kamisato-ayaka">Kamisato Ayaka</a>, <a href="genshin.html#char=ganyu">Ganyu</a>, <a href="genshin.html#char=skirk">Skirk</a></p>
-          </article>
+              <span>
+                <span class="arch-group">Cryo</span>
+                <span class="arch-title">The Frost</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Archon</span> The Tsaritsa</span>
+            <span class="arch-desc">You look calm and composed on the outside, but you feel things deeply. You carry your burdens quietly and love fiercely.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
         <li>
-          <article class="arch-card elem-geo" id="arch-geo">
-            <div class="arch-head">
+          <button class="arch-card elem-geo" type="button" data-arch="geo" aria-haspopup="dialog">
+            <span class="arch-head">
               <span class="arch-sigil"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span></span>
-              <div>
-                <p class="arch-group">Geo</p>
-                <h3>The Stone</h3>
-              </div>
-            </div>
-            <p>You&#x27;re steady, reliable and true to your word. People build their lives around you because they know you won&#x27;t crumble.</p>
-            <div class="arch-lists">
-              <div><h4>Strengths</h4><ul><li>Dependable</li><li>Principled</li><li>Patient</li></ul></div>
-              <div><h4>Watch Out For</h4><ul><li>Stubborn</li><li>Slow to accept change</li></ul></div>
-            </div>
-            <p class="arch-chars"><strong>Notable matches:</strong> <a href="genshin.html#char=navia">Navia</a>, <a href="genshin.html#char=albedo">Albedo</a>, <a href="genshin.html#char=arataki-itto">Arataki Itto</a></p>
-          </article>
+              <span>
+                <span class="arch-group">Geo</span>
+                <span class="arch-title">The Stone</span>
+              </span>
+            </span>
+            <span class="arch-leader"><span class="arch-leader-label">Archon</span> Zhongli (Morax)</span>
+            <span class="arch-desc">You&#x27;re steady, reliable and true to your word. People build their lives around you because they know you won&#x27;t crumble.</span>
+            <span class="arch-open">Open full profile &rarr;</span>
+          </button>
         </li>
       </ul>
     </section>
+
+    <dialog class="arch-dialog" id="arch-dialog" aria-labelledby="ad-title">
+      <div class="arch-dialog-box" id="arch-dialog-box">
+        <button class="dossier-close" type="button" data-close aria-label="Close profile">&times;</button>
+        <div class="ad-head">
+          <span class="arch-sigil" id="ad-sigil"></span>
+          <div>
+            <p class="arch-group" id="ad-group"></p>
+            <h2 class="ad-title" id="ad-title"></h2>
+          </div>
+        </div>
+        <p class="ad-desc" id="ad-desc"></p>
+        <div class="ad-leader">
+          <p class="arch-leader-label" id="ad-leader-label"></p>
+          <p class="ad-leader-name" id="ad-leader-name"></p>
+          <p class="ad-leader-role" id="ad-leader-role"></p>
+          <p class="ad-motto" id="ad-motto"></p>
+        </div>
+        <div class="arch-lists">
+          <div><h3>Strengths</h3><ul id="ad-strengths"></ul></div>
+          <div><h3>Watch Out For</h3><ul id="ad-watch"></ul></div>
+        </div>
+        <h3 class="ad-heading">Doctrine</h3>
+        <p class="ad-doctrine" id="ad-doctrine"></p>
+        <h3 class="ad-heading">Notable Characters</h3>
+        <ul class="ad-notable" id="ad-notable"></ul>
+        <div class="results-actions">
+          <a class="btn-tactical" id="ad-quiz" href="quiz.html">Take the Quiz</a>
+          <button class="btn-outline" type="button" data-close>Close</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="arch-data">
+{
+  "destruction": {
+    "group": "The Destruction",
+    "title": "The Unbreakable",
+    "desc": "You meet hard times head-on and get stronger every time life knocks you down. You'd rather fight and fail than never try.",
+    "strengths": [
+      "Resilient under pressure",
+      "Fearless when it counts",
+      "Inspires others to keep going"
+    ],
+    "watch": [
+      "Can burn yourself out",
+      "Sometimes forgets to ask for help"
+    ],
+    "leader": "Nanook",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Destruction",
+    "motto": "Born from conflict, tempered in survival.",
+    "doctrine": "Nanook judged the cosmos a failed experiment, and the Path of Destruction carries that fierce verdict. Its Pathstriders are durable all-rounders who trade HP for power, thrive at low health and turn every hit they take into a stronger counterattack.",
+    "accent": "path-destruction",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Blade",
+        "link": "starrail.html#char=blade"
+      },
+      {
+        "name": "Firefly",
+        "link": "starrail.html#char=firefly"
+      },
+      {
+        "name": "Phainon",
+        "link": "starrail.html#char=phainon"
+      }
+    ]
+  },
+  "hunt": {
+    "group": "The Hunt",
+    "title": "The Focused",
+    "desc": "Once you set a goal, nothing distracts you. You're fast, precise and happiest when you're closing in on what you want.",
+    "strengths": [
+      "Laser focus",
+      "Quick decisions",
+      "Finishes what you start"
+    ],
+    "watch": [
+      "Can tune people out",
+      "Impatient with slow progress"
+    ],
+    "leader": "Lan",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Hunt",
+    "motto": "Decisive strike, uncompromising precision.",
+    "doctrine": "Lan's arrow never looks back. Hunt pathstriders commit to a single target with total focus, using speed, critical hits and turn control to eliminate the biggest threat on the field before it can act.",
+    "accent": "path-hunt",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Seele",
+        "link": "starrail.html#char=seele"
+      },
+      {
+        "name": "Feixiao",
+        "link": "starrail.html#char=feixiao"
+      },
+      {
+        "name": "Dr. Ratio",
+        "link": "starrail.html#char=dr-ratio"
+      }
+    ]
+  },
+  "erudition": {
+    "group": "The Erudition",
+    "title": "The Thinker",
+    "desc": "You see the world as a puzzle worth solving. You love learning, spotting patterns and finding the answer nobody else could.",
+    "strengths": [
+      "Big-picture thinking",
+      "Loves to learn",
+      "Calm, logical problem-solving"
+    ],
+    "watch": [
+      "Overthinks simple things",
+      "Can seem distant when focused"
+    ],
+    "leader": "Nous",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Erudition",
+    "motto": "Answers exist for those who calculate.",
+    "doctrine": "Nous seeks to calculate the answer to every question in the universe. Erudition pathstriders treat battle as an equation, sweeping entire enemy waves with area-of-effect damage instead of chasing one target at a time.",
+    "accent": "path-erudition",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Jing Yuan",
+        "link": "starrail.html#char=jing-yuan"
+      },
+      {
+        "name": "The Herta",
+        "link": "starrail.html#char=the-herta"
+      },
+      {
+        "name": "Anaxa",
+        "link": "starrail.html#char=anaxa"
+      }
+    ]
+  },
+  "harmony": {
+    "group": "The Harmony",
+    "title": "The Connector",
+    "desc": "You make any group better. You notice what people need, bring them together and celebrate their wins like your own.",
+    "strengths": [
+      "Natural team player",
+      "Lifts everyone's mood",
+      "Great at reading a room"
+    ],
+    "watch": [
+      "Puts others first too often",
+      "Hates conflict"
+    ],
+    "leader": "Xipe",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Harmony",
+    "motto": "Unity amplifies every individual voice.",
+    "doctrine": "Xipe teaches that true strength appears only when separate wills move as one. Harmony pathstriders rarely seek the spotlight: they conduct the battle, boosting attack, granting energy and pushing allies forward in the turn order.",
+    "accent": "path-harmony",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Robin",
+        "link": "starrail.html#char=robin"
+      },
+      {
+        "name": "Ruan Mei",
+        "link": "starrail.html#char=ruan-mei"
+      },
+      {
+        "name": "Sunday",
+        "link": "starrail.html#char=sunday"
+      }
+    ]
+  },
+  "nihility": {
+    "group": "The Nihility",
+    "title": "The Observer",
+    "desc": "You're patient, quiet and more perceptive than people realize. You win by waiting for the right moment.",
+    "strengths": [
+      "Patient and strategic",
+      "Sees through people",
+      "Calm in chaos"
+    ],
+    "watch": [
+      "Can come across as cold",
+      "Keeps feelings locked away"
+    ],
+    "leader": "IX",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Nihility",
+    "motto": "All things erode under patient observation.",
+    "doctrine": "IX is the silent void at the end of all meaning. Nihility pathstriders win through attrition: they shred defenses, sap enemy strength and stack damage over time until resistance simply wears away.",
+    "accent": "path-nihility",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Acheron",
+        "link": "starrail.html#char=acheron"
+      },
+      {
+        "name": "Kafka",
+        "link": "starrail.html#char=kafka"
+      },
+      {
+        "name": "Silver Wolf",
+        "link": "starrail.html#char=silver-wolf"
+      }
+    ]
+  },
+  "preservation": {
+    "group": "The Preservation",
+    "title": "The Guardian",
+    "desc": "You protect the people you love, no matter the cost. Reliable and steady, you're the wall everyone hides behind.",
+    "strengths": [
+      "Dependable and loyal",
+      "Stays calm in emergencies",
+      "Keeps every promise"
+    ],
+    "watch": [
+      "Takes on too much",
+      "Struggles to let others protect you"
+    ],
+    "leader": "Qlipoth",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Preservation",
+    "motto": "The bulwark stands when all else falls.",
+    "doctrine": "Qlipoth spends eons building walls against the end of worlds. Preservation pathstriders are the team's shield: they absorb lethal bursts, raise barriers over their allies and keep everyone standing long enough to win.",
+    "accent": "path-preservation",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Aventurine",
+        "link": "starrail.html#char=aventurine"
+      },
+      {
+        "name": "Fu Xuan",
+        "link": "starrail.html#char=fu-xuan"
+      },
+      {
+        "name": "Gepard",
+        "link": "starrail.html#char=gepard"
+      }
+    ]
+  },
+  "abundance": {
+    "group": "The Abundance",
+    "title": "The Healer",
+    "desc": "You care deeply and can't stand to see anyone hurting. People feel safe around you, and you always know what to say.",
+    "strengths": [
+      "Kind and empathetic",
+      "Brings comfort",
+      "Patient listener"
+    ],
+    "watch": [
+      "Neglects your own needs",
+      "Takes others' pain personally"
+    ],
+    "leader": "Yaoshi",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Abundance",
+    "motto": "Life persists, restorative and unbroken.",
+    "doctrine": "Yaoshi grants endless renewal to every living thing. Abundance pathstriders are the healers of the cosmos, restoring HP, cleansing debuffs and making sure exhaustion never decides a fight.",
+    "accent": "path-abundance",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Huohuo",
+        "link": "starrail.html#char=huohuo"
+      },
+      {
+        "name": "Luocha",
+        "link": "starrail.html#char=luocha"
+      },
+      {
+        "name": "Lingsha",
+        "link": "starrail.html#char=lingsha"
+      }
+    ]
+  },
+  "remembrance": {
+    "group": "The Remembrance",
+    "title": "The Keeper",
+    "desc": "You treasure moments, memories and the people in them. Sentimental and loyal, you make sure nothing important is forgotten.",
+    "strengths": [
+      "Deeply loyal",
+      "Thoughtful and sentimental",
+      "Values every friendship"
+    ],
+    "watch": [
+      "Can dwell on the past",
+      "Holds onto things too long"
+    ],
+    "leader": "Fuli",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Remembrance",
+    "motto": "Nothing truly ends while it is remembered.",
+    "doctrine": "Fuli records every moment of the cosmos so that nothing is lost. Remembrance pathstriders call on memosprites, companions shaped from memory, that fight beside them and give the team extra actions and support.",
+    "accent": "path-remembrance",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Aglaea",
+        "link": "starrail.html#char=aglaea"
+      },
+      {
+        "name": "Castorice",
+        "link": "starrail.html#char=castorice"
+      },
+      {
+        "name": "Hyacine",
+        "link": "starrail.html#char=hyacine"
+      }
+    ]
+  },
+  "elation": {
+    "group": "The Elation",
+    "title": "The Wildcard",
+    "desc": "Life's a show and you're the main act. You're playful, unpredictable and can make anyone laugh, even in the worst moment.",
+    "strengths": [
+      "Fun and creative",
+      "Thinks on your feet",
+      "Makes hard times lighter"
+    ],
+    "watch": [
+      "Struggles to take things seriously",
+      "Gets bored easily"
+    ],
+    "leader": "Aha",
+    "leaderLabel": "Aeon",
+    "leaderRole": "Aeon of Elation",
+    "motto": "If the universe is a joke, make it a good one.",
+    "doctrine": "Aha delights in chaos, spectacle and the punchline nobody saw coming. Elation pathstriders build up momentum as the whole team acts, then cash it in for bonus Elation Skills that turn teamwork into extra, show-stopping hits.",
+    "accent": "path-elation",
+    "theme": "theme-starrail",
+    "notable": [
+      {
+        "name": "Sparxie",
+        "link": "starrail.html#char=sparxie"
+      },
+      {
+        "name": "Yao Guang",
+        "link": "starrail.html#char=yao-guang"
+      },
+      {
+        "name": "Silver Wolf Lv.999",
+        "link": "starrail.html#char=silver-wolf-lv-999"
+      }
+    ]
+  },
+  "pyro": {
+    "group": "Pyro",
+    "title": "The Flame",
+    "desc": "You're passionate, brave and driven by what you love. When you care about something, you go all in.",
+    "strengths": [
+      "Courageous",
+      "Passionate",
+      "Never gives up on a dream"
+    ],
+    "watch": [
+      "Quick temper",
+      "Can rush in without a plan"
+    ],
+    "leader": "Mavuika (Haborym)",
+    "leaderLabel": "Archon",
+    "leaderRole": "Pyro Archon, God of War (Natlan)",
+    "motto": "A burning flame ignited by conviction.",
+    "doctrine": "Pyro answers to burning passion, fearless dreams and a warrior's resolve. In battle it is the great trigger of damage spikes, setting off Vaporize with Hydro and Melt with Cryo.",
+    "accent": "elem-pyro",
+    "theme": "theme-genshin",
+    "notable": [
+      {
+        "name": "Hu Tao",
+        "link": "genshin.html#char=hu-tao"
+      },
+      {
+        "name": "Arlecchino",
+        "link": "genshin.html#char=arlecchino"
+      },
+      {
+        "name": "Bennett",
+        "link": "genshin.html#char=bennett"
+      }
+    ]
+  },
+  "hydro": {
+    "group": "Hydro",
+    "title": "The Tide",
+    "desc": "You're adaptable, empathetic and deeply in tune with others' feelings. Like water, you find a way through anything.",
+    "strengths": [
+      "Empathetic",
+      "Adaptable",
+      "Fair-minded"
+    ],
+    "watch": [
+      "Absorbs others' moods",
+      "Can be indecisive"
+    ],
+    "leader": "Furina / Focalors (Focalors)",
+    "leaderLabel": "Archon",
+    "leaderRole": "Former Hydro Archon of Fontaine",
+    "motto": "Fluid form, unwavering pursuit of justice.",
+    "doctrine": "Hydro is the element of justice, empathy and adaptability, flowing from gentle healing to high-pressure jets. It is the backbone of Teyvat's reactions, feeding Bloom, Electro-Charged, Freeze and Vaporize.",
+    "accent": "elem-hydro",
+    "theme": "theme-genshin",
+    "notable": [
+      {
+        "name": "Neuvillette",
+        "link": "genshin.html#char=neuvillette"
+      },
+      {
+        "name": "Yelan",
+        "link": "genshin.html#char=yelan"
+      },
+      {
+        "name": "Sangonomiya Kokomi",
+        "link": "genshin.html#char=sangonomiya-kokomi"
+      }
+    ]
+  },
+  "anemo": {
+    "group": "Anemo",
+    "title": "The Wind",
+    "desc": "You're a free spirit who hates being boxed in. You go where life takes you and bring a breath of fresh air to everyone you meet.",
+    "strengths": [
+      "Free-spirited",
+      "Easygoing",
+      "Open to new ideas"
+    ],
+    "watch": [
+      "Avoids commitment",
+      "Can drift away from plans"
+    ],
+    "leader": "Venti (Barbatos)",
+    "leaderLabel": "Archon",
+    "leaderRole": "Anemo Archon, God of Freedom (Mondstadt)",
+    "motto": "Unbound as the wandering wind.",
+    "doctrine": "Anemo belongs to those who long for freedom. Its wielders control the battlefield, pulling enemies together and using Swirl to spread other elements while shredding enemy resistances.",
+    "accent": "elem-anemo",
+    "theme": "theme-genshin",
+    "notable": [
+      {
+        "name": "Kaedehara Kazuha",
+        "link": "genshin.html#char=kaedehara-kazuha"
+      },
+      {
+        "name": "Xiao",
+        "link": "genshin.html#char=xiao"
+      },
+      {
+        "name": "Varka",
+        "link": "genshin.html#char=varka"
+      }
+    ]
+  },
+  "electro": {
+    "group": "Electro",
+    "title": "The Spark",
+    "desc": "You're fast, focused and determined to leave a mark. You chase your goals with intensity and don't settle for less.",
+    "strengths": [
+      "Decisive",
+      "Driven",
+      "Sharp-minded"
+    ],
+    "watch": [
+      "Impatient",
+      "Can be too intense"
+    ],
+    "leader": "Raiden Shogun (Beelzebul)",
+    "leaderLabel": "Archon",
+    "leaderRole": "Electro Archon, God of Eternity (Inazuma)",
+    "motto": "Fleeting sparks chasing timeless ideals.",
+    "doctrine": "Electro reflects intensity, independence and the pursuit of something eternal in a fleeting world. Its wielders bring fast energy recharge and power Aggravate, Hyperbloom, Superconduct and Overloaded.",
+    "accent": "elem-electro",
+    "theme": "theme-genshin",
+    "notable": [
+      {
+        "name": "Yae Miko",
+        "link": "genshin.html#char=yae-miko"
+      },
+      {
+        "name": "Clorinde",
+        "link": "genshin.html#char=clorinde"
+      },
+      {
+        "name": "Keqing",
+        "link": "genshin.html#char=keqing"
+      }
+    ]
+  },
+  "dendro": {
+    "group": "Dendro",
+    "title": "The Sage",
+    "desc": "You're curious, thoughtful and always learning. You grow slowly but deeply, and people come to you for wisdom.",
+    "strengths": [
+      "Wise",
+      "Curious",
+      "Patient"
+    ],
+    "watch": [
+      "Overthinks",
+      "Can be hard to rush"
+    ],
+    "leader": "Nahida (Buer)",
+    "leaderLabel": "Archon",
+    "leaderRole": "Dendro Archon, God of Wisdom (Sumeru)",
+    "motto": "Seeds of curiosity grow into forests of insight.",
+    "doctrine": "Dendro embodies curiosity, study and the living web that connects all things. Its reactions grow into long chains (Bloom, Hyperbloom, Burgeon, Quicken and Spread) that reshape how a fight plays out.",
+    "accent": "elem-dendro",
+    "theme": "theme-genshin",
+    "notable": [
+      {
+        "name": "Alhaitham",
+        "link": "genshin.html#char=alhaitham"
+      },
+      {
+        "name": "Tighnari",
+        "link": "genshin.html#char=tighnari"
+      },
+      {
+        "name": "Kinich",
+        "link": "genshin.html#char=kinich"
+      }
+    ]
+  },
+  "cryo": {
+    "group": "Cryo",
+    "title": "The Frost",
+    "desc": "You look calm and composed on the outside, but you feel things deeply. You carry your burdens quietly and love fiercely.",
+    "strengths": [
+      "Composed",
+      "Loyal",
+      "Strong under pressure"
+    ],
+    "watch": [
+      "Hides emotions",
+      "Keeps people at a distance"
+    ],
+    "leader": "The Tsaritsa",
+    "leaderLabel": "Archon",
+    "leaderRole": "Cryo Archon, ruler of Snezhnaya",
+    "motto": "Unwavering exterior concealing profound warmth.",
+    "doctrine": "Cryo comes to those who carry heavy burdens behind a calm, disciplined face. In battle it locks enemies down with Freeze and sets up powerful reverse-Melt combos with Pyro.",
+    "accent": "elem-cryo",
+    "theme": "theme-genshin",
+    "notable": [
+      {
+        "name": "Kamisato Ayaka",
+        "link": "genshin.html#char=kamisato-ayaka"
+      },
+      {
+        "name": "Ganyu",
+        "link": "genshin.html#char=ganyu"
+      },
+      {
+        "name": "Skirk",
+        "link": "genshin.html#char=skirk"
+      }
+    ]
+  },
+  "geo": {
+    "group": "Geo",
+    "title": "The Stone",
+    "desc": "You're steady, reliable and true to your word. People build their lives around you because they know you won't crumble.",
+    "strengths": [
+      "Dependable",
+      "Principled",
+      "Patient"
+    ],
+    "watch": [
+      "Stubborn",
+      "Slow to accept change"
+    ],
+    "leader": "Zhongli (Morax)",
+    "leaderLabel": "Archon",
+    "leaderRole": "Geo Archon, God of Contracts (Liyue)",
+    "motto": "Grounded resolve that outlasts the tides.",
+    "doctrine": "Geo stands for integrity, promises kept and enduring strength. Rather than reacting with the other elements, it builds: crystal shields, solid constructs and heavy blows that break enemy poise.",
+    "accent": "elem-geo",
+    "theme": "theme-genshin",
+    "notable": [
+      {
+        "name": "Navia",
+        "link": "genshin.html#char=navia"
+      },
+      {
+        "name": "Albedo",
+        "link": "genshin.html#char=albedo"
+      },
+      {
+        "name": "Arataki Itto",
+        "link": "genshin.html#char=arataki-itto"
+      }
+    ]
+  }
+}
+    </script>
 
   </main>
 
@@ -407,11 +950,12 @@
         <li><a href="compare.html">Compare</a></li>
         <li><a href="team.html">Team Builder</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="feedback.html">Terminal Log</a></li>
+        <li><a href="comments.html">Community Comments</a></li>
       </ul>
     </nav>
     <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>
   </footer>
+  <script src="archetypes.js"></script>
   <script src="site.js"></script>
 </body>
 </html>

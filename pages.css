@@ -10,7 +10,8 @@ body {
   --accent-soft: rgba(0, 229, 255, 0.12);
 }
 
-/* Pages that mix both games get both backgrounds, side by side */
+/* Pages that mix both games: Star Rail art fills the left half and
+   Genshin art fills the right half, each covering the full height */
 body.page-picker::before,
 body.page-home::before,
 body.page-results::before,
@@ -18,16 +19,55 @@ body.page-compare::before,
 body.page-archetypes::before,
 body.page-team::before,
 body.page-about::before,
-body.page-feedback::before {
+body.page-comments::before,
+body.page-picker::after,
+body.page-home::after,
+body.page-results::after,
+body.page-compare::after,
+body.page-archetypes::after,
+body.page-team::after,
+body.page-about::after,
+body.page-comments::after {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  width: 50%;
   z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(6, 8, 18, 0.45) 0%, rgba(6, 8, 18, 0.85) 45%, rgba(6, 8, 18, 0.97) 100%),
-    linear-gradient(90deg, rgba(6, 8, 18, 0) 35%, rgba(6, 8, 18, 0.75) 50%, rgba(6, 8, 18, 0) 65%),
-    url("images/bg-starrail.jpg") left top / 50% auto no-repeat,
-    url("images/bg-genshin.jpg") right top / 50% auto no-repeat;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+body.page-picker::before,
+body.page-home::before,
+body.page-results::before,
+body.page-compare::before,
+body.page-archetypes::before,
+body.page-team::before,
+body.page-about::before,
+body.page-comments::before {
+  left: 0;
+  background-image:
+    linear-gradient(90deg, rgba(6, 8, 18, 0.55) 0%, rgba(6, 8, 18, 0.8) 70%, rgba(6, 8, 18, 0.95) 100%),
+    linear-gradient(180deg, rgba(6, 8, 18, 0.35) 0%, rgba(6, 8, 18, 0.85) 60%, rgba(6, 8, 18, 0.95) 100%),
+    url("images/bg-starrail.jpg");
+  background-position: center, center, 30% center;
+}
+
+body.page-picker::after,
+body.page-home::after,
+body.page-results::after,
+body.page-compare::after,
+body.page-archetypes::after,
+body.page-team::after,
+body.page-about::after,
+body.page-comments::after {
+  right: 0;
+  background-image:
+    linear-gradient(270deg, rgba(10, 8, 4, 0.45) 0%, rgba(10, 8, 4, 0.78) 70%, rgba(6, 8, 18, 0.95) 100%),
+    linear-gradient(180deg, rgba(6, 8, 18, 0.3) 0%, rgba(6, 8, 18, 0.85) 60%, rgba(6, 8, 18, 0.95) 100%),
+    url("images/bg-genshin.jpg");
+  background-position: center, center, 60% center;
 }
 
 /* ---------- shared building blocks ---------- */
@@ -1842,4 +1882,696 @@ input[aria-invalid="true"] {
   .comments-guide {
     position: static;
   }
+}
+
+
+/* =========================================
+   FEEDBACK ROUND 2 ADDITIONS
+   ========================================= */
+
+/* ---- quiz progress: percent, glowing bar and question dots ---- */
+.quiz-progress {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quiz-progress-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.quiz-count {
+  min-width: 0;
+  text-align: left;
+  font-weight: 700;
+  color: #E3E9F2;
+}
+
+.quiz-percent {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-progress progress {
+  width: 100%;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.quiz-progress progress::-webkit-progress-bar {
+  border-radius: 6px;
+}
+
+.quiz-progress progress::-webkit-progress-value {
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--quiz-accent, var(--hsr-color)), #FFFFFF);
+  box-shadow: 0 0 14px var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-progress progress::-moz-progress-bar {
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--quiz-accent, var(--hsr-color)), #FFFFFF);
+}
+
+.quiz-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.quiz-dot {
+  width: 30px;
+  height: 30px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-hud);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quiz-dot.is-done {
+  color: #060812;
+  background: var(--quiz-accent, var(--hsr-color));
+  border-color: var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-dot.is-current {
+  color: var(--text-primary);
+  border-color: var(--quiz-accent, var(--hsr-color));
+  box-shadow: 0 0 0 3px var(--quiz-soft, rgba(0, 229, 255, 0.2)), 0 0 12px var(--quiz-accent, var(--hsr-color));
+}
+
+.quiz-dot.is-done.is-current {
+  color: #060812;
+}
+
+.theme-genshin .quiz-count {
+  color: #F3E9CF;
+}
+
+.theme-genshin .quiz-dot {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+/* ---- archetype cards as buttons + pop-up ---- */
+button.arch-card {
+  width: 100%;
+  font: inherit;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.arch-card:hover,
+button.arch-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+.arch-head > span:last-child {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.arch-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.theme-genshin .arch-title {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.arch-leader {
+  padding: 0.55rem 0.8rem;
+  font-weight: 700;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.arch-leader-label {
+  margin-right: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.arch-desc {
+  color: #D2D9E4;
+}
+
+.arch-open {
+  margin-top: auto;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.arch-dialog {
+  width: min(760px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+}
+
+.arch-dialog::backdrop {
+  background: rgba(3, 4, 10, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+.arch-dialog-box {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2.25rem;
+  line-height: 1.65;
+  border: 1px solid var(--accent);
+  border-top: 4px solid var(--accent);
+}
+
+.arch-dialog.theme-starrail .arch-dialog-box {
+  background:
+    radial-gradient(circle at 100% 0%, var(--accent-soft), transparent 55%),
+    #0B1020;
+}
+
+.arch-dialog.theme-genshin .arch-dialog-box {
+  background:
+    radial-gradient(circle at 0% 0%, var(--accent-soft), transparent 55%),
+    #17120A;
+  border-radius: 20px;
+}
+
+.ad-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.ad-title {
+  font-size: 2rem;
+}
+
+.ad-leader {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.ad-leader-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.arch-dialog.theme-genshin .ad-leader {
+  border-radius: 14px;
+}
+
+.arch-dialog.theme-genshin .ad-title,
+.arch-dialog.theme-genshin .ad-leader-name {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.ad-leader-role {
+  color: var(--text-muted);
+}
+
+.ad-motto {
+  margin-top: 0.4rem;
+  font-style: italic;
+  color: var(--accent);
+}
+
+.ad-heading {
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ad-notable {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.ad-notable a {
+  display: inline-block;
+  padding: 0.35rem 0.8rem;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---- compare tools ---- */
+.compare-pickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.compare-pickers .form-field {
+  flex: 1 1 220px;
+  margin-bottom: 0;
+}
+
+.compare-plus {
+  padding-bottom: 0.7rem;
+  font-size: 1.4rem;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+.mix-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.mix-head {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.mix-syms {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.mix-sym {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.mix-sym.elem-pyro, .mix-sym.elem-hydro, .mix-sym.elem-anemo, .mix-sym.elem-electro,
+.mix-sym.elem-dendro, .mix-sym.elem-cryo, .mix-sym.elem-geo {
+  border-radius: 50%;
+}
+
+.mix-sym .sym-img,
+.mix-sym .icon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent);
+}
+
+.mix-title {
+  font-size: 1.7rem;
+}
+
+.mix-score {
+  font-weight: 800;
+  color: var(--genshin-gold);
+}
+
+.mix-desc {
+  line-height: 1.7;
+  color: #D2D9E4;
+}
+
+.mix-picks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.cmp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.cmp-face {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  font-weight: 900;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #0B0E1C;
+}
+
+.cmp-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vs-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.vs-side {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid var(--border-hud);
+  border-top: 3px solid var(--accent);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.vs-side.theme-genshin {
+  border-radius: 16px;
+}
+
+.vs-side .cmp-face {
+  width: 110px;
+  height: 110px;
+  font-size: 2rem;
+  border-width: 3px;
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+
+.vs-side .cp-traits {
+  justify-content: center;
+}
+
+.vs-name {
+  font-size: 1.5rem;
+}
+
+.vs-mid {
+  display: grid;
+  justify-items: center;
+  color: var(--text-muted);
+}
+
+.vs-score {
+  font-size: 2.4rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #7FE9FF, #E8C252);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.axis-compare meter {
+  width: 140px;
+}
+
+.axis-compare td .axis-word {
+  display: inline;
+  margin-left: 0.5rem;
+}
+
+/* ---- team builder: squad slots and character panel ---- */
+.team-slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  list-style: none;
+}
+
+.team-slot {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.5rem;
+  min-height: 190px;
+  padding: 0.9rem;
+  border: 2px dashed rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.slot-num {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.slot-body {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.is-dragging .team-slot,
+.team-slot.is-over {
+  border-color: var(--hsr-color);
+  background: rgba(0, 229, 255, 0.06);
+}
+
+.team-slot.is-filled {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.slot-member {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  font: inherit;
+  color: var(--text-primary);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.slot-member .team-face {
+  width: 86px;
+  height: 86px;
+  border-width: 3px;
+  box-shadow: 0 0 0 5px rgba(0, 0, 0, 0.35);
+}
+
+.slot-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.slot-remove {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #FF8A8A;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.slot-member:hover .slot-remove,
+.slot-member:focus-visible .slot-remove {
+  opacity: 1;
+}
+
+.team-face {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  font-weight: 900;
+  color: var(--accent);
+  border: 2px solid var(--accent, var(--border-hud));
+  border-radius: 50%;
+  background: #0B0E1C;
+}
+
+.team-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.team-tabs {
+  display: flex;
+  gap: 0.4rem;
+  border: none;
+}
+
+.team-tabs label {
+  padding: 0.55rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid var(--border-hud);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.team-tabs input {
+  accent-color: var(--hsr-color);
+}
+
+.team-tabs label:has(input:checked) {
+  border-color: var(--hsr-color);
+  background: rgba(0, 229, 255, 0.1);
+}
+
+.team-search {
+  display: grid;
+  flex: 1 1 260px;
+  gap: 0.35rem;
+}
+
+.team-search label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.team-search input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-hud);
+}
+
+.team-hint {
+  margin-bottom: 1rem;
+}
+
+.team-pool {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.6rem;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+.pool-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.6rem 0.3rem;
+  font: inherit;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-hud);
+  cursor: grab;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.pool-card.is-gi {
+  border-radius: 12px;
+}
+
+.pool-card:hover,
+.pool-card:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.pool-card.is-picked {
+  opacity: 0.35;
+}
+
+.pool-name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.team-member .team-face,
+.runner-card .cmp-face {
+  width: 40px;
+  height: 40px;
+}
+
+/* ---- comments on the results page ---- */
+.results-comments {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 1000px) {
+  .team-slots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mix-picks,
+  .vs-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .team-slots {
+    grid-template-columns: 1fr 1fr;
+  }
+  .team-slot {
+    min-height: 150px;
+  }
+  .slot-member .team-face {
+    width: 64px;
+    height: 64px;
+  }
+  .quiz-dot {
+    width: 26px;
+    height: 26px;
+  }
+  .axis-compare meter {
+    width: 90px;
+  }
+}
+
+.theme-genshin .quiz-dot {
+  color: #E9DDBF;
+  background: rgba(20, 16, 8, 0.75);
+  border-color: rgba(232, 194, 82, 0.4);
+}
+
+.theme-genshin .quiz-dot.is-done,
+.theme-genshin .quiz-dot.is-done.is-current {
+  color: #1A1407;
+  background: var(--genshin-gold);
 }

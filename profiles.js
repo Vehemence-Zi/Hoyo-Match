@@ -102,12 +102,14 @@
       img.src = queue[0];
     } else {
       portraitBox.classList.add('no-image');
+      portraitBox.classList.remove('is-loading');
     }
   });
   img.addEventListener('load', function () {
     portraitBox.classList.remove('no-image');
     // small square pictures are round icons: show them as a circle instead of stretching them
     portraitBox.classList.toggle('is-icon', img.naturalWidth <= 400);
+    portraitBox.classList.remove('is-loading');
   });
 
   document.querySelectorAll('[data-char]').forEach(function (card) {
@@ -115,7 +117,7 @@
       const c = characters[card.dataset.char];
       if (!c) return;
 
-      profile.className = 'char-profile ' + c.group;
+      profile.className = 'char-profile ' + (c.matchGroup || c.group);
       setText('cp-tag', c.tag);
       setText('cp-name', c.name);
       setText('cp-rarity', '★'.repeat(c.rarity) + '  ' + c.rarity + '-star');
@@ -126,6 +128,9 @@
       setText('cp-lore', c.lore || PENDING);
       setText('cp-mono', c.mono);
       setText('cp-match', c.match ? 'You might be ' + c.name + ' if ' + c.match : PENDING);
+      // Story note for characters whose story Path differs from their battle Path
+      const note = document.getElementById('cp-lorenote');
+      if (note) { note.textContent = c.loreNote || ''; note.hidden = !c.loreNote; }
       setSymbol('cp-sigil', c.groupIcon, true);
       setSymbol('cp-sigil-big', c.typeIcon);
 
@@ -138,7 +143,10 @@
         traits.appendChild(li);
       });
 
+      // Hide the previous character's picture until the new one has loaded
       portraitBox.classList.remove('no-image', 'is-icon');
+      portraitBox.classList.add('is-loading');
+      img.removeAttribute('src');
       img.alt = 'Portrait of ' + c.name;
       img.dataset.fallback = [c.icon, c.icon2].filter(Boolean).join(' ');
       img.src = 'images/characters/' + game + '/' + card.dataset.char + '.png';

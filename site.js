@@ -29,7 +29,7 @@
     }
   });
 
-  const more = document.querySelector('.nav-more details');
+  const more = document.querySelector('details.nav-more');
   if (more) {
     document.addEventListener('click', function (event) {
       if (more.open && !more.contains(event.target)) more.open = false;

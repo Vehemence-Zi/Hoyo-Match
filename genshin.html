@@ -25,10 +25,10 @@
   </svg>
 
   <header>
-    <div class="brand-wrapper">
-      <div class="brand-badge">TEYVAT // CELESTIA</div>
-      <div class="brand-title">Hoyo<span>Match</span></div>
-    </div>
+    <a class="brand-wrapper" href="index.html" aria-label="HoyoMatch home">
+      <span class="brand-badge">GENSHIN // ELEMENTS</span>
+      <span class="brand-title">Hoyo<span>Match</span></span>
+    </a>
 
     <nav aria-label="Primary navigation">
       <ul class="nav-menu">
@@ -68,25 +68,19 @@
             </span>
           </a>
         </li>
-        <li class="nav-item nav-more">
-          <details>
-            <summary>
-              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="nav-label">
-                <span class="nav-tag">Nav 05</span>
-                <span class="nav-name">More</span>
-              </span>
-            </summary>
-            <ul class="nav-dropdown">
+      </ul>
+      <details class="nav-more">
+        <summary aria-label="More pages">
+          <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <ul class="nav-dropdown">
             <li><a href="archetypes.html">Archetypes</a></li>
             <li><a href="compare.html">Compare</a></li>
             <li><a href="team.html">Team Builder</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
-            </ul>
-          </details>
-        </li>
-      </ul>
+            <li><a href="comments.html">Community Comments</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
@@ -95,7 +89,7 @@
     <section class="page-hero" aria-labelledby="page-title">
       <span class="page-tagline">Teyvat Archive</span>
       <h1 class="page-title" id="page-title">The Seven Elements</h1>
-      <p class="page-desc">Each element of Teyvat answers to an Archon and to the ideals of the people who wield it. Open an element's dossier, then click any character for their full profile.</p>
+      <p class="page-desc">Each element of Teyvat answers to an Archon and to the ideals of the people who wield it. Open an element's log, then click any character for their full profile.</p>
       <ul class="hero-stats">
         <li><strong>124</strong> Playable characters</li>
         <li><strong>7</strong> Archons</li>
@@ -110,10 +104,10 @@
           <article class="overview-card elem-pyro">
             <span class="overview-sigil"><span class="sym" data-sym="pyro"><img class="sym-img" src="images/icons/pyro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pyro"/></svg></span></span>
             <h3>Pyro</h3>
-            <p class="overview-sub">Archon: <strong>Mavuika</strong><br>Nation: Natlan</p>
+            <p class="overview-sub">Archon: <strong>Mavuika</strong><br>Goetic name: Haborym<br>Nation: Natlan</p>
             <span class="overview-badge">Ideal: War</span>
             <div class="overview-actions">
-              <button class="btn-dossier" type="button" data-dossier="pyro">Open dossier</button>
+              <button class="btn-dossier" type="button" data-dossier="pyro">Open Log</button>
               <a class="link-roster" href="#roster-pyro">18 Characters &darr;</a>
             </div>
           </article>
@@ -122,10 +116,10 @@
           <article class="overview-card elem-hydro">
             <span class="overview-sigil"><span class="sym" data-sym="hydro"><img class="sym-img" src="images/icons/hydro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-hydro"/></svg></span></span>
             <h3>Hydro</h3>
-            <p class="overview-sub">Archon: <strong>Furina (Focalors)</strong><br>Nation: Fontaine</p>
+            <p class="overview-sub">Archon: <strong>Furina / Focalors</strong><br>Goetic name: Focalors<br>Nation: Fontaine</p>
             <span class="overview-badge">Ideal: Justice</span>
             <div class="overview-actions">
-              <button class="btn-dossier" type="button" data-dossier="hydro">Open dossier</button>
+              <button class="btn-dossier" type="button" data-dossier="hydro">Open Log</button>
               <a class="link-roster" href="#roster-hydro">17 Characters &darr;</a>
             </div>
           </article>
@@ -134,10 +128,10 @@
           <article class="overview-card elem-anemo">
             <span class="overview-sigil"><span class="sym" data-sym="anemo"><img class="sym-img" src="images/icons/anemo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-anemo"/></svg></span></span>
             <h3>Anemo</h3>
-            <p class="overview-sub">Archon: <strong>Venti (Barbatos)</strong><br>Nation: Mondstadt</p>
+            <p class="overview-sub">Archon: <strong>Venti</strong><br>Goetic name: Barbatos<br>Nation: Mondstadt</p>
             <span class="overview-badge">Ideal: Freedom</span>
             <div class="overview-actions">
-              <button class="btn-dossier" type="button" data-dossier="anemo">Open dossier</button>
+              <button class="btn-dossier" type="button" data-dossier="anemo">Open Log</button>
               <a class="link-roster" href="#roster-anemo">19 Characters &darr;</a>
             </div>
           </article>
@@ -146,10 +140,10 @@
           <article class="overview-card elem-electro">
             <span class="overview-sigil"><span class="sym" data-sym="electro"><img class="sym-img" src="images/icons/electro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-electro"/></svg></span></span>
             <h3>Electro</h3>
-            <p class="overview-sub">Archon: <strong>Raiden Shogun (Ei)</strong><br>Nation: Inazuma</p>
+            <p class="overview-sub">Archon: <strong>Raiden Shogun</strong><br>Goetic name: Beelzebul<br>Nation: Inazuma</p>
             <span class="overview-badge">Ideal: Eternity</span>
             <div class="overview-actions">
-              <button class="btn-dossier" type="button" data-dossier="electro">Open dossier</button>
+              <button class="btn-dossier" type="button" data-dossier="electro">Open Log</button>
               <a class="link-roster" href="#roster-electro">21 Characters &darr;</a>
             </div>
           </article>
@@ -158,10 +152,10 @@
           <article class="overview-card elem-dendro">
             <span class="overview-sigil"><span class="sym" data-sym="dendro"><img class="sym-img" src="images/icons/dendro.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dendro"/></svg></span></span>
             <h3>Dendro</h3>
-            <p class="overview-sub">Archon: <strong>Nahida (Lesser Lord Kusanali)</strong><br>Nation: Sumeru</p>
+            <p class="overview-sub">Archon: <strong>Nahida</strong><br>Goetic name: Buer<br>Nation: Sumeru</p>
             <span class="overview-badge">Ideal: Wisdom</span>
             <div class="overview-actions">
-              <button class="btn-dossier" type="button" data-dossier="dendro">Open dossier</button>
+              <button class="btn-dossier" type="button" data-dossier="dendro">Open Log</button>
               <a class="link-roster" href="#roster-dendro">12 Characters &darr;</a>
             </div>
           </article>
@@ -170,10 +164,10 @@
           <article class="overview-card elem-cryo">
             <span class="overview-sigil"><span class="sym" data-sym="cryo"><img class="sym-img" src="images/icons/cryo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cryo"/></svg></span></span>
             <h3>Cryo</h3>
-            <p class="overview-sub">Archon: <strong>The Tsaritsa</strong><br>Nation: Snezhnaya</p>
+            <p class="overview-sub">Archon: <strong>The Tsaritsa</strong><br>Goetic name: not yet revealed<br>Nation: Snezhnaya</p>
             <span class="overview-badge">Ideal: Love</span>
             <div class="overview-actions">
-              <button class="btn-dossier" type="button" data-dossier="cryo">Open dossier</button>
+              <button class="btn-dossier" type="button" data-dossier="cryo">Open Log</button>
               <a class="link-roster" href="#roster-cryo">21 Characters &darr;</a>
             </div>
           </article>
@@ -182,10 +176,10 @@
           <article class="overview-card elem-geo">
             <span class="overview-sigil"><span class="sym" data-sym="geo"><img class="sym-img" src="images/icons/geo.png" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-geo"/></svg></span></span>
             <h3>Geo</h3>
-            <p class="overview-sub">Archon: <strong>Zhongli (Morax)</strong><br>Nation: Liyue</p>
+            <p class="overview-sub">Archon: <strong>Zhongli</strong><br>Goetic name: Morax<br>Nation: Liyue</p>
             <span class="overview-badge">Ideal: Contracts</span>
             <div class="overview-actions">
-              <button class="btn-dossier" type="button" data-dossier="geo">Open dossier</button>
+              <button class="btn-dossier" type="button" data-dossier="geo">Open Log</button>
               <a class="link-roster" href="#roster-geo">14 Characters &darr;</a>
             </div>
           </article>
@@ -1390,10 +1384,10 @@
 
   </main>
 
-  <!-- PATH / ELEMENT DOSSIER POP-UP (filled in by profiles.js) -->
+  <!-- PATH / ELEMENT ENTRY POP-UP (filled in by profiles.js) -->
   <dialog class="dossier" id="dossier" aria-labelledby="dossier-title">
     <div class="dossier-box">
-      <button class="dossier-close" type="button" data-close aria-label="Close dossier">&times;</button>
+      <button class="dossier-close" type="button" data-close aria-label="Close Log">&times;</button>
       <div class="dossier-head">
         <span class="dossier-sigil sym" id="dossier-sigil"><img class="sym-img" src="" alt=""><svg class="icon" aria-hidden="true" focusable="false"><use href=""/></svg></span>
         <div>
@@ -1416,7 +1410,7 @@
       <h3 class="dossier-heading">Ideals &amp; Combat Doctrine</h3>
       <p class="dossier-body" id="dossier-body"></p>
       <div class="dossier-footer">
-        <button class="btn-tactical btn-small" type="button" data-close>Close Dossier</button>
+        <button class="btn-tactical btn-small" type="button" data-close>Close Log</button>
       </div>
     </div>
   </dialog>
@@ -1435,6 +1429,7 @@
         <h2 class="dossier-title" id="cp-name"></h2>
         <p class="cp-rarity" id="cp-rarity"></p>
         <ul class="cp-traits" id="cp-traits" aria-label="Personality traits"></ul>
+        <p class="cp-lorenote" id="cp-lorenote" hidden></p>
         <dl class="cp-facts">
           <dt>Affiliation</dt>
           <dd id="cp-aff"></dd>
@@ -1467,7 +1462,7 @@
         <li><a href="compare.html">Compare</a></li>
         <li><a href="team.html">Team Builder</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="feedback.html">Terminal Log</a></li>
+        <li><a href="comments.html">Community Comments</a></li>
       </ul>
     </nav>
     <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>
@@ -1482,7 +1477,7 @@
     "title": "Pyro",
     "motto": "\"A burning flame ignited by conviction.\"",
     "f1Label": "Governing Archon",
-    "f1Name": "Mavuika",
+    "f1Name": "Mavuika (Haborym)",
     "f1Role": "Pyro Archon, God of War (Natlan)",
     "notableLabel": "Notable Wielders",
     "notable": [
@@ -1499,7 +1494,7 @@
     "title": "Hydro",
     "motto": "\"Fluid form, unwavering pursuit of justice.\"",
     "f1Label": "Governing Archon",
-    "f1Name": "Furina (Focalors)",
+    "f1Name": "Furina / Focalors (Focalors)",
     "f1Role": "Former Hydro Archon of Fontaine",
     "notableLabel": "Notable Wielders",
     "notable": [
@@ -1533,7 +1528,7 @@
     "title": "Electro",
     "motto": "\"Fleeting sparks chasing timeless ideals.\"",
     "f1Label": "Governing Archon",
-    "f1Name": "Raiden Shogun (Ei)",
+    "f1Name": "Raiden Shogun (Beelzebul)",
     "f1Role": "Electro Archon, God of Eternity (Inazuma)",
     "notableLabel": "Notable Wielders",
     "notable": [
@@ -1550,7 +1545,7 @@
     "title": "Dendro",
     "motto": "\"Seeds of curiosity grow into forests of insight.\"",
     "f1Label": "Governing Archon",
-    "f1Name": "Nahida (Lesser Lord Kusanali)",
+    "f1Name": "Nahida (Buer)",
     "f1Role": "Dendro Archon, God of Wisdom (Sumeru)",
     "notableLabel": "Notable Wielders",
     "notable": [

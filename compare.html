@@ -37,10 +37,10 @@
   </svg>
 
   <header>
-    <div class="brand-wrapper">
-      <div class="brand-badge">HUD v1.0</div>
-      <div class="brand-title">Hoyo<span>Match</span></div>
-    </div>
+    <a class="brand-wrapper" href="index.html" aria-label="HoyoMatch home">
+      <span class="brand-badge">v1.0</span>
+      <span class="brand-title">Hoyo<span>Match</span></span>
+    </a>
 
     <nav aria-label="Primary navigation">
       <ul class="nav-menu">
@@ -80,25 +80,19 @@
             </span>
           </a>
         </li>
-        <li class="nav-item nav-more">
-          <details>
-            <summary class="active">
-              <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="nav-label">
-                <span class="nav-tag">Nav 05</span>
-                <span class="nav-name">More</span>
-              </span>
-            </summary>
-            <ul class="nav-dropdown">
+      </ul>
+      <details class="nav-more">
+        <summary class="active" aria-label="More pages">
+          <span class="nav-more-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <ul class="nav-dropdown">
             <li><a href="archetypes.html">Archetypes</a></li>
             <li><a href="compare.html" class="active" aria-current="page">Compare</a></li>
             <li><a href="team.html">Team Builder</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="feedback.html">Terminal Log (Comments)</a></li>
-            </ul>
-          </details>
-        </li>
-      </ul>
+            <li><a href="comments.html">Community Comments</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
@@ -107,7 +101,44 @@
     <section class="page-hero" aria-labelledby="page-title">
       <span class="page-tagline">Cross-World Index</span>
       <h1 class="page-title" id="page-title">Paths &amp; Elements Compared</h1>
-      <p class="page-desc">Star Rail's Paths and Genshin's Elements describe the same kinds of people in different worlds. Here's how they line up, and the pairings the "Both Worlds" quiz uses.</p>
+      <p class="page-desc">Star Rail's Paths and Genshin's Elements describe the same kinds of people in different worlds. Mix and match them, compare any two characters, or read how they line up in the tables below.</p>
+    </section>
+
+    <section class="info-panel compare-tool" aria-labelledby="mix-title">
+      <h2 class="section-headline" id="mix-title">Mix &amp; Match</h2>
+      <p class="muted">Pick any Path and any Element to see what kind of person walks both.</p>
+      <form class="compare-pickers" id="mix-form">
+        <div class="form-field">
+          <label for="mix-path">Star Rail Path</label>
+          <select id="mix-path" name="path"><option value="destruction">The Destruction</option><option value="hunt">The Hunt</option><option value="erudition">The Erudition</option><option value="harmony">The Harmony</option><option value="nihility">The Nihility</option><option value="preservation">The Preservation</option><option value="abundance">The Abundance</option><option value="remembrance">The Remembrance</option><option value="elation">The Elation</option></select>
+        </div>
+        <span class="compare-plus" aria-hidden="true">+</span>
+        <div class="form-field">
+          <label for="mix-elem">Genshin Element</label>
+          <select id="mix-elem" name="element"><option value="pyro">Pyro</option><option value="hydro">Hydro</option><option value="anemo">Anemo</option><option value="electro">Electro</option><option value="dendro">Dendro</option><option value="cryo">Cryo</option><option value="geo">Geo</option></select>
+        </div>
+        <button class="btn-outline btn-small" type="button" id="mix-random">Random Combo</button>
+      </form>
+      <div class="mix-result" id="mix-result" aria-live="polite"></div>
+    </section>
+
+    <section class="info-panel compare-tool" aria-labelledby="vs-title">
+      <h2 class="section-headline" id="vs-title">Character vs Character</h2>
+      <p class="muted">Type two names from either game to compare their personalities side by side.</p>
+      <form class="compare-pickers" id="vs-form">
+        <div class="form-field">
+          <label for="vs-a">First character</label>
+          <input type="text" id="vs-a" list="vs-names" autocomplete="off" placeholder="e.g. Kafka">
+        </div>
+        <span class="compare-plus" aria-hidden="true">vs</span>
+        <div class="form-field">
+          <label for="vs-b">Second character</label>
+          <input type="text" id="vs-b" list="vs-names" autocomplete="off" placeholder="e.g. Furina">
+        </div>
+        <button class="btn-outline btn-small" type="button" id="vs-random">Random Pair</button>
+        <datalist id="vs-names"></datalist>
+      </form>
+      <div class="vs-result" id="vs-result" aria-live="polite"></div>
     </section>
 
     <section aria-labelledby="t1">
@@ -303,11 +334,15 @@
         <li><a href="compare.html">Compare</a></li>
         <li><a href="team.html">Team Builder</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="feedback.html">Terminal Log</a></li>
+        <li><a href="comments.html">Community Comments</a></li>
       </ul>
     </nav>
     <p>&copy; 2026 HoyoMatch &bull; Neural Calibration Project &bull; Fan-made, not affiliated with HoYoverse &bull; Game art &copy; HoYoverse</p>
   </footer>
+  <script src="characters-starrail.js"></script>
+  <script src="characters-genshin.js"></script>
+  <script src="hoyo-data.js"></script>
+  <script src="compare.js"></script>
   <script src="site.js"></script>
 </body>
 </html>

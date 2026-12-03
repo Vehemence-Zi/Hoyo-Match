@@ -1,5 +1,5 @@
 /* =========================================
-   HoyoMatch comments (feedback.html)
+   HoyoMatch comments (comments.html and the results page)
    Loads the giscus comment box, which stores comments in the
    site's GitHub Discussions. Visitors sign in with GitHub to post.
    ========================================= */

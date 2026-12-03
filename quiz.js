@@ -102,8 +102,31 @@
     return steps[i].querySelector('input:checked') !== null;
   }
 
+  // a row of dots, one per question, under the progress bar
+  const dots = document.getElementById('quiz-dots');
+  steps.forEach(function (step, n) {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'quiz-dot';
+    b.textContent = n + 1;
+    b.setAttribute('aria-label', 'Go to question ' + (n + 1));
+    b.addEventListener('click', function () {
+      // you can jump back, or forward to any question up to the first unanswered one
+      const firstOpen = steps.findIndex(function (s, k) { return !answered(k); });
+      if (firstOpen === -1 || n <= firstOpen) { show(n); focusStep(); }
+    });
+    li.appendChild(b);
+    dots.appendChild(li);
+  });
+
   function show(i) {
     current = i;
+    Array.from(dots.querySelectorAll('.quiz-dot')).forEach(function (d, n) {
+      d.classList.toggle('is-done', answered(n));
+      d.classList.toggle('is-current', n === i);
+    });
+    document.getElementById('quiz-percent').textContent = Math.round(steps.filter(function (s, n) { return answered(n); }).length / steps.length * 100) + '%';
     steps.forEach(function (step, n) { step.hidden = n !== i; });
     const done = steps.filter(function (s, n) { return answered(n); }).length;
     progress.value = done;
@@ -155,7 +178,7 @@
   // Average personality of every character in a group (used to break ties)
   function groupAverage(groupKey) {
     const chars = Object.values(window.HOYO_CHARACTERS[game] || {}).filter(function (c) {
-      return c.group.split('-')[1] === groupKey;
+      return (c.matchGroup || c.group).split('-')[1] === groupKey;
     });
     const avg = {};
     meta.axes.forEach(function (k) {
